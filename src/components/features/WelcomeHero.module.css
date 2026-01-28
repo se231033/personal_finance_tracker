@@ -1,0 +1,225 @@
+.container {
+    flex: 2;
+    background: var(--glass-thick);
+    border: 1px solid var(--glass-green-border);
+    border-radius: var(--radius-lg);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle,
+            rgba(34, 197, 94, 0.1) 0%,
+            transparent 70%);
+    animation: rotate 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.decoration {
+    position: absolute;
+    top: -20%;
+    right: -5%;
+    opacity: 0.08;
+    color: var(--primary);
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(15deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(20deg);
+    }
+}
+
+.bgIcon {
+    stroke-width: 1px;
+    filter: drop-shadow(0 0 30px rgba(34, 197, 94, 0.3));
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.625rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: rgba(34, 197, 94, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    letter-spacing: 0.15em;
+    box-shadow:
+        0 0 20px rgba(34, 197, 94, 0.3),
+        inset 0 0 10px rgba(34, 197, 94, 0.1);
+    animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 20px rgba(34, 197, 94, 0.3),
+            inset 0 0 10px rgba(34, 197, 94, 0.1);
+    }
+
+    50% {
+        box-shadow:
+            0 0 30px rgba(34, 197, 94, 0.5),
+            inset 0 0 15px rgba(34, 197, 94, 0.2);
+    }
+}
+
+.greeting {
+    font-family: var(--font-hero);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.06em;
+    background: linear-gradient(135deg,
+            #fff 0%,
+            var(--primary) 40%,
+            var(--primary-emerald) 70%,
+            #fff 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textShimmer 4s ease infinite;
+    text-shadow: 0 0 40px rgba(34, 197, 94, 0.5);
+}
+
+@keyframes textShimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.balanceContainer {
+    border-left: 3px solid var(--primary);
+    padding-left: 1.75rem;
+    position: relative;
+    animation: slideInLeft 1s ease-out;
+}
+
+.balanceContainer::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            transparent,
+            var(--primary),
+            transparent);
+    animation: borderScan 3s ease-in-out infinite;
+}
+
+@keyframes borderScan {
+
+    0%,
+    100% {
+        transform: translateY(-100%);
+    }
+
+    50% {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.balanceLabel {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #525252;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.25em;
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.balanceValue {
+    font-family: var(--font-hero);
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.04em;
+    text-shadow:
+        0 0 20px rgba(34, 197, 94, 0.5),
+        0 0 40px rgba(34, 197, 94, 0.3);
+    animation: numberGlow 2s ease-in-out infinite;
+}
+
+@keyframes numberGlow {
+
+    0%,
+    100% {
+        text-shadow:
+            0 0 20px rgba(34, 197, 94, 0.5),
+            0 0 40px rgba(34, 197, 94, 0.3);
+    }
+
+    50% {
+        text-shadow:
+            0 0 30px rgba(34, 197, 94, 0.7),
+            0 0 60px rgba(34, 197, 94, 0.5);
+    }
+}

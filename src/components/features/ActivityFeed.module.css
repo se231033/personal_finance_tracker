@@ -1,0 +1,53 @@
+.feedItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.feedItem:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: scale(1.02);
+}
+
+.feedInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.feedIcon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #525252;
+}
+
+.feedTitle {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.125rem;
+}
+
+.feedAmount {
+    font-size: 0.8125rem;
+    font-weight: 800;
+}
+
+.incomeText {
+    color: var(--primary-emerald);
+}
+
+.expenseText {
+    color: var(--danger);
+}
